@@ -1,0 +1,32 @@
+{
+  "config": {
+    "name": "Heavy Load",
+    "concurrent_users": 10,
+    "duration_seconds": 240,
+    "operations": [
+      "refine",
+      "rephrase",
+      "shorten",
+      "extend"
+    ]
+  },
+  "summary": {
+    "start_time": "2025-08-30T19:19:04.361676",
+    "end_time": "2025-08-30T19:20:25.742295",
+    "total_requests": 250,
+    "successful_requests": 250,
+    "failed_requests": 0,
+    "success_rate": 1.0,
+    "requests_per_second": 3.071984497930644,
+    "average_response_time": 0.2215833215713501,
+    "median_response_time": 0.04017448425292969,
+    "p95_response_time": 0.8670980930328369,
+    "p99_response_time": 1.5961031913757324,
+    "max_response_time": 1.7749600410461426
+  },
+  "system_resources": {
+    "memory_usage": {},
+    "cpu_usage": {}
+  },
+  "errors": []
+}

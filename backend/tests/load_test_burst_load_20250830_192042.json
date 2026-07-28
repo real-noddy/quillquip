@@ -1,0 +1,30 @@
+{
+  "config": {
+    "name": "Burst Load",
+    "concurrent_users": 15,
+    "duration_seconds": 60,
+    "operations": [
+      "refine",
+      "rephrase"
+    ]
+  },
+  "summary": {
+    "start_time": "2025-08-30T19:20:30.746664",
+    "end_time": "2025-08-30T19:20:42.451781",
+    "total_requests": 150,
+    "successful_requests": 150,
+    "failed_requests": 0,
+    "success_rate": 1.0,
+    "requests_per_second": 12.814908214928565,
+    "average_response_time": 0.23573155562082926,
+    "median_response_time": 0.22713840007781982,
+    "p95_response_time": 0.5461759567260742,
+    "p99_response_time": 0.56607985496521,
+    "max_response_time": 0.5663671493530273
+  },
+  "system_resources": {
+    "memory_usage": {},
+    "cpu_usage": {}
+  },
+  "errors": []
+}

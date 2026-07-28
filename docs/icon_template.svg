@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background (optional rounded rectangle for macOS style) -->
+  <defs>
+    <linearGradient id="backgroundGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f8f9fa;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e9ecef;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Llama fur gradient -->
+    <linearGradient id="llamaFur" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f5e6d3;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#ede0d0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e6d7c7;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Quill gradient -->
+    <linearGradient id="quillGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b4513;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#a0522d;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Optional background circle/rounded rect -->
+  <rect x="64" y="64" width="896" height="896" rx="180" ry="180" 
+        fill="url(#backgroundGradient)" stroke="none" opacity="0.1"/>
+  
+  <!-- Llama Head Main Shape -->
+  <ellipse cx="512" cy="400" rx="280" ry="220" 
+           fill="url(#llamaFur)" stroke="#d4c5b5" stroke-width="3"/>
+  
+  <!-- Llama Ears -->
+  <ellipse cx="350" cy="250" rx="40" ry="80" 
+           fill="url(#llamaFur)" stroke="#d4c5b5" stroke-width="2"
+           transform="rotate(-25 350 250)"/>
+  <ellipse cx="674" cy="250" rx="40" ry="80" 
+           fill="url(#llamaFur)" stroke="#d4c5b5" stroke-width="2"
+           transform="rotate(25 674 250)"/>
+  
+  <!-- Inner ear details -->
+  <ellipse cx="350" cy="250" rx="20" ry="50" 
+           fill="#f0d5c0" 
+           transform="rotate(-25 350 250)"/>
+  <ellipse cx="674" cy="250" rx="20" ry="50" 
+           fill="#f0d5c0"
+           transform="rotate(25 674 250)"/>
+  
+  <!-- Eyes -->
+  <circle cx="420" cy="360" r="35" fill="#ffffff" stroke="#333" stroke-width="2"/>
+  <circle cx="604" cy="360" r="35" fill="#ffffff" stroke="#333" stroke-width="2"/>
+  
+  <!-- Eye pupils -->
+  <circle cx="425" cy="365" r="18" fill="#2c3e50"/>
+  <circle cx="599" cy="365" r="18" fill="#2c3e50"/>
+  
+  <!-- Eye highlights -->
+  <circle cx="430" cy="358" r="6" fill="#ffffff"/>
+  <circle cx="594" cy="358" r="6" fill="#ffffff"/>
+  
+  <!-- Eyelashes/expression -->
+  <path d="M 390 340 Q 420 330 450 340" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 574 340 Q 604 330 634 340" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+  
+  <!-- Nose/Snout area -->
+  <ellipse cx="512" cy="440" rx="40" ry="25" fill="#f0d5c0" stroke="#d4c5b5" stroke-width="2"/>
+  
+  <!-- Nostrils -->
+  <ellipse cx="502" cy="440" rx="6" ry="8" fill="#c4a484"/>
+  <ellipse cx="522" cy="440" rx="6" ry="8" fill="#c4a484"/>
+  
+  <!-- Mouth -->
+  <path d="M 480 470 Q 512 485 544 470" stroke="#8b4513" stroke-width="4" fill="none" stroke-linecap="round"/>
+  
+  <!-- Neck/Lower body suggestion -->
+  <ellipse cx="512" cy="580" rx="200" ry="120" 
+           fill="url(#llamaFur)" stroke="#d4c5b5" stroke-width="3" opacity="0.8"/>
+  
+  <!-- Quill Pen Integration -->
+  <!-- Quill shaft -->
+  <rect x="650" y="200" width="12" height="200" 
+        fill="url(#quillGradient)" 
+        transform="rotate(30 656 300)"/>
+  
+  <!-- Quill feather -->
+  <ellipse cx="680" cy="160" rx="25" ry="60" 
+           fill="#2c5aa0" opacity="0.8"
+           transform="rotate(35 680 160)"/>
+  
+  <!-- Feather details -->
+  <path d="M 665 130 Q 680 140 695 130 Q 680 170 665 180 Q 680 190 695 180" 
+        stroke="#1a4480" stroke-width="2" fill="none" 
+        transform="rotate(35 680 160)"/>
+  
+  <!-- Quill tip -->
+  <circle cx="720" cy="120" r="4" fill="#8b4513" transform="rotate(35 680 160)"/>
+  
+  <!-- Optional text integration for large sizes -->
+  <text x="512" y="780" font-family="SF Pro Display, -apple-system, sans-serif" 
+        font-size="72" font-weight="600" text-anchor="middle" fill="#2c5aa0" opacity="0.6">
+    QuillQuip
+  </text>
+  
+  <!-- Subtle writing lines/paper effect -->
+  <line x1="200" y1="850" x2="824" y2="850" stroke="#e9ecef" stroke-width="2" opacity="0.5"/>
+  <line x1="200" y1="900" x2="824" y2="900" stroke="#e9ecef" stroke-width="2" opacity="0.5"/>
+  <line x1="200" y1="950" x2="824" y2="950" stroke="#e9ecef" stroke-width="2" opacity="0.5"/>
+  
+  <!-- Optional AI/tech elements -->
+  <circle cx="800" cy="200" r="20" fill="#007AFF" opacity="0.3"/>
+  <circle cx="820" cy="180" r="15" fill="#007AFF" opacity="0.2"/>
+  <circle cx="780" cy="170" r="12" fill="#007AFF" opacity="0.15"/>
+</svg>

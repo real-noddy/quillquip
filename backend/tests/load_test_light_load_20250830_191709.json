@@ -1,0 +1,32 @@
+{
+  "config": {
+    "name": "Light Load",
+    "concurrent_users": 3,
+    "duration_seconds": 120,
+    "operations": [
+      "refine",
+      "rephrase",
+      "shorten",
+      "extend"
+    ]
+  },
+  "summary": {
+    "start_time": "2025-08-30T19:15:33.870374",
+    "end_time": "2025-08-30T19:17:09.232664",
+    "total_requests": 120,
+    "successful_requests": 120,
+    "failed_requests": 0,
+    "success_rate": 1.0,
+    "requests_per_second": 1.2583590431815344,
+    "average_response_time": 0.2272656261920929,
+    "median_response_time": 0.02312338352203369,
+    "p95_response_time": 1.1653499603271484,
+    "p99_response_time": 1.980147123336792,
+    "max_response_time": 1.9908299446105957
+  },
+  "system_resources": {
+    "memory_usage": {},
+    "cpu_usage": {}
+  },
+  "errors": []
+}

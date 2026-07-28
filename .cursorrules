@@ -1,0 +1,209 @@
+# QuillQuip Project Rules
+
+## Project Context
+This is QuillQuip, a macOS writing assistant that provides contextual text editing suggestions using a local GPT-OSS 20B model. The project consists of:
+1. Python FastAPI backend with HuggingFace Transformers
+2. Swift macOS app with accessibility features
+3. Local model inference for privacy and performance
+
+## Architecture Overview
+- **Backend**: FastAPI server running locally on port 8000 with GPT-OSS 20B model
+- **Frontend**: SwiftUI macOS app with system-wide accessibility integration
+- **Communication**: HTTP REST API over localhost
+- **Processing**: All text processing happens locally for privacy
+
+## Coding Standards
+
+### Python Backend
+- Use type hints for all function parameters and return values
+- Follow PEP 8 for code formatting
+- Use async/await patterns for all I/O operations
+- Implement comprehensive error handling with proper logging
+- Use loguru for structured logging
+- Add docstrings for all classes and methods
+- Use pydantic for data validation and settings
+
+### Swift/SwiftUI Frontend
+- Use Swift 5+ features and modern SwiftUI patterns
+- Follow Apple's Human Interface Guidelines
+- Implement proper memory management (weak references, etc.)
+- Use @StateObject, @ObservedObject, and @Published appropriately
+- Handle all async operations with proper error states
+- Implement accessibility features (VoiceOver support)
+- Use proper Swift naming conventions
+
+### General Principles
+- Prioritize code readability and maintainability
+- Write comprehensive error handling for all edge cases
+- Implement proper resource cleanup (memory, file handles, etc.)
+- Use meaningful variable and function names
+- Add detailed comments for complex logic
+- Implement proper logging at appropriate levels
+
+## File Organization
+
+### Backend Structure (/backend/)
+- `main.py`: FastAPI application entry point with lifespan management
+- `models/text_processor.py`: GPT-OSS 20B model handling and inference
+- `api/routes.py`: API endpoints for text processing operations
+- `config/settings.py`: Configuration management with pydantic
+- `utils/helpers.py`: Utility functions and shared code
+
+### Frontend Structure (/macos-app/QuillQuip/)
+- `QuillQuipApp.swift`: Main SwiftUI app with StateObject managers
+- `AccessibilityManager.swift`: System-wide accessibility integration
+- `APIClient.swift`: Backend communication and health monitoring
+- `TooltipView.swift`: UI components for text suggestions
+- `TextSelectionMonitor.swift`: Text selection detection logic
+- `ContentView.swift`: Settings and preferences interface
+
+## Development Workflow
+
+### Phase-Based Development
+1. **Phase 1**: Backend + Frontend foundation with health checks
+2. **Phase 2**: Accessibility integration for system-wide text detection  
+3. **Phase 3**: Model optimization and advanced text processing
+4. **Phase 4**: UI enhancement and tooltip implementation
+5. **Phase 5**: Text replacement across applications
+6. **Phase 6**: Configuration, preferences, and polish
+7. **Phase 7**: Testing, optimization, and deployment
+
+### Testing Strategy
+- Write unit tests for all backend API endpoints
+- Test accessibility integration across multiple applications
+- Performance testing with memory usage monitoring
+- Cross-platform testing (Intel Mac, Apple Silicon)
+- Error handling tests for edge cases
+
+## Model Integration Guidelines
+
+### Memory Management
+- Use 4-bit quantization with bitsandbytes for GPT-OSS 20B
+- Monitor memory usage and implement cleanup procedures
+- Target <8GB RAM usage for the model
+- Implement model warming and caching strategies
+
+### Performance Targets
+- Model loading: <60 seconds on Apple Silicon
+- Response time: <3 seconds for typical operations
+- Support 5+ concurrent requests
+- Memory efficient tokenization and generation
+
+## API Design Principles
+
+### Backend API (/api/v1/)
+- RESTful endpoint design with proper HTTP status codes
+- Consistent request/response formats using pydantic models
+- Comprehensive error responses with actionable messages
+- Rate limiting and request validation
+- Health check endpoints for monitoring
+
+### Frontend API Integration
+- Implement retry logic with exponential backoff
+- Cache responses where appropriate
+- Handle offline/backend unavailable states gracefully
+- Provide user feedback for loading states and errors
+
+## Common Development Tasks
+
+### Adding New Text Operations
+1. Update backend `api/routes.py` with new endpoint
+2. Add operation logic in `models/text_processor.py`
+3. Update Swift `APIClient.swift` TextOperation enum
+4. Add UI button in `TooltipView.swift`
+5. Test across multiple applications
+
+### Accessibility Integration
+- Always test accessibility permissions before implementing UI features
+- Handle permission denials gracefully with user guidance
+- Test text selection detection across different app types
+- Verify coordinate system conversions for tooltip positioning
+
+### Performance Optimization
+- Profile memory usage regularly during development
+- Implement request caching to avoid duplicate API calls
+- Use background threads for model inference
+- Monitor and log performance metrics
+
+## Error Handling Standards
+
+### Backend Errors
+- Use appropriate HTTP status codes (400, 404, 500, etc.)
+- Provide detailed error messages with context
+- Log errors with structured data for debugging
+- Implement circuit breaker patterns for external dependencies
+
+### Frontend Errors
+- Show user-friendly error messages with suggested actions
+- Implement fallback UI states for error conditions
+- Log errors for debugging while respecting user privacy
+- Provide retry mechanisms where appropriate
+
+## Security Guidelines
+
+### Local Processing
+- All text processing must happen locally (no external API calls)
+- Backend should only accept connections from localhost
+- No user text data should be transmitted externally
+- Implement proper input validation and sanitization
+
+### macOS Integration
+- Request only necessary accessibility permissions
+- Handle permission revocation gracefully
+- Implement proper entitlements for App Store distribution
+- Follow Apple's security best practices
+
+## Documentation Requirements
+
+### Code Documentation
+- Add comprehensive docstrings for all public methods
+- Include usage examples in complex functions
+- Document configuration options and environment variables
+- Maintain inline comments for complex business logic
+
+### User Documentation
+- Provide clear installation and setup instructions
+- Include troubleshooting guides for common issues
+- Document keyboard shortcuts and user interactions
+- Create privacy policy explaining local processing
+
+## Deployment Considerations
+
+### Backend Distribution
+- Create systemd/launchd service configurations
+- Implement proper logging and log rotation
+- Handle graceful shutdown and cleanup
+- Provide health monitoring capabilities
+
+### macOS App Distribution
+- Support universal binary (Intel + Apple Silicon)
+- Implement proper code signing and notarization
+- Create installer package with backend setup
+- Include auto-updater mechanism
+
+## Development Environment
+
+### Required Tools
+- Python 3.9+ with virtual environment
+- Xcode 14+ with Command Line Tools
+- Cursor IDE with grok-code-fast-1 model
+- Git for version control
+
+### Resource Requirements
+- 16GB RAM recommended for development
+- 50GB free disk space for model files
+- macOS 12.0+ for testing and development
+
+## Code Review Checklist
+
+### Before Committing
+- [ ] All tests pass
+- [ ] Code follows style guidelines
+- [ ] Error handling is comprehensive
+- [ ] Memory usage is reasonable
+- [ ] Documentation is updated
+- [ ] Performance impact is acceptable
+- [ ] Accessibility features work correctly
+- [ ] Privacy requirements are met
+
+This configuration ensures consistent, high-quality development of QuillQuip across all phases while maintaining performance, security, and user experience standards.

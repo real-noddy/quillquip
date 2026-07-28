@@ -1,0 +1,62 @@
+# QuillQuip Backend SystemD Service Configuration
+[Unit]
+Description=QuillQuip Backend API Server
+Documentation=https://github.com/quillquip/quillquip
+After=network.target
+Wants=network-online.target
+
+[Service]
+# Service Configuration
+Type=exec
+User=quillquip
+Group=quillquip
+WorkingDirectory=/opt/quillquip/backend
+
+# Command
+ExecStart=/opt/quillquip/venv/bin/python -m backend.main
+ExecReload=/bin/kill -HUP $MAINPID
+ExecStop=/bin/kill -TERM $MAINPID
+
+# Environment
+Environment=PYTHONPATH=/opt/quillquip
+Environment=MODEL_CACHE_DIR=/opt/quillquip/models
+Environment=LOG_FILE=/var/log/quillquip/backend.log
+Environment=HOST=127.0.0.1
+Environment=PORT=8000
+Environment=DEBUG=false
+Environment=ENABLE_PERFORMANCE_MONITORING=true
+Environment=MEMORY_OPTIMIZATION_THRESHOLD=6000
+
+# Security Settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/quillquip /opt/quillquip/models /opt/quillquip/data
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+
+# Resource Limits
+LimitNOFILE=65536
+LimitNPROC=4096
+MemoryLimit=8G
+CPUQuota=400%
+
+# Process Management
+Restart=always
+RestartSec=10
+TimeoutStartSec=120
+TimeoutStopSec=30
+KillMode=mixed
+KillSignal=SIGTERM
+
+# Health Monitoring
+WatchdogSec=60
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=quillquip-backend
+
+[Install]
+WantedBy=multi-user.target

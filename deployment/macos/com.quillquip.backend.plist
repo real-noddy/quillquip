@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Service Identity -->
+    <key>Label</key>
+    <string>com.quillquip.backend</string>
+    
+    <!-- Program Configuration -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/bin/python3</string>
+        <string>-m</string>
+        <string>backend.main</string>
+    </array>
+    
+    <!-- Working Directory -->
+    <key>WorkingDirectory</key>
+    <string>/Applications/QuillQuip.app/Contents/Resources/backend</string>
+    
+    <!-- Environment Variables -->
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PYTHONPATH</key>
+        <string>/Applications/QuillQuip.app/Contents/Resources</string>
+        <key>MODEL_CACHE_DIR</key>
+        <string>/Users/Shared/QuillQuip/models</string>
+        <key>LOG_FILE</key>
+        <string>/Users/Shared/QuillQuip/logs/backend.log</string>
+        <key>HOST</key>
+        <string>127.0.0.1</string>
+        <key>PORT</key>
+        <string>8000</string>
+        <key>DEBUG</key>
+        <string>false</string>
+        <key>ENABLE_PERFORMANCE_MONITORING</key>
+        <string>true</string>
+    </dict>
+    
+    <!-- Service Control -->
+    <key>RunAtLoad</key>
+    <true/>
+    
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+        <key>Crashed</key>
+        <true/>
+    </dict>
+    
+    <!-- Process Management -->
+    <key>ProcessType</key>
+    <string>Background</string>
+    
+    <key>Nice</key>
+    <integer>5</integer>
+    
+    <!-- Resource Limits -->
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>1024</integer>
+        <key>NumberOfProcesses</key>
+        <integer>50</integer>
+    </dict>
+    
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>2048</integer>
+        <key>NumberOfProcesses</key>
+        <integer>100</integer>
+    </dict>
+    
+    <!-- Logging -->
+    <key>StandardOutPath</key>
+    <string>/Users/Shared/QuillQuip/logs/backend.out.log</string>
+    
+    <key>StandardErrorPath</key>
+    <string>/Users/Shared/QuillQuip/logs/backend.err.log</string>
+    
+    <!-- Network Configuration -->
+    <key>Sockets</key>
+    <dict>
+        <key>Listeners</key>
+        <dict>
+            <key>SockServiceName</key>
+            <string>8000</string>
+            <key>SockType</key>
+            <string>stream</string>
+            <key>SockFamily</key>
+            <string>IPv4</string>
+            <key>SockNodeName</key>
+            <string>127.0.0.1</string>
+        </dict>
+    </dict>
+    
+    <!-- Security -->
+    <key>UserName</key>
+    <string>_quillquip</string>
+    
+    <key>GroupName</key>
+    <string>_quillquip</string>
+    
+    <!-- Throttling -->
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+    
+    <!-- Launch Conditions -->
+    <key>StartOnMount</key>
+    <false/>
+    
+    <key>OnDemand</key>
+    <false/>
+    
+    <!-- Exit Timeout -->
+    <key>ExitTimeOut</key>
+    <integer>30</integer>
+    
+    <!-- Service Monitoring -->
+    <key>WatchPaths</key>
+    <array>
+        <string>/Applications/QuillQuip.app/Contents/Resources/backend</string>
+    </array>
+    
+    <!-- Disabled by default - enabled during installation -->
+    <key>Disabled</key>
+    <false/>
+</dict>
+</plist>

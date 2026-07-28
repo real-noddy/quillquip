@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuillQuip Llama Icon Preview</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c5aa0;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+        }
+        
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .icon-size {
+            text-align: center;
+            padding: 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .icon-size:hover {
+            border-color: #007AFF;
+            box-shadow: 0 4px 20px rgba(0,122,255,0.1);
+        }
+        
+        .icon-size h3 {
+            margin: 0 0 15px 0;
+            color: #2c5aa0;
+        }
+        
+        .icon-display {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80px;
+        }
+        
+        .size-info {
+            font-size: 12px;
+            color: #666;
+            margin-top: 10px;
+        }
+        
+        .hero-icon {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 20px;
+        }
+        
+        .context-examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .context-example {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .dock-simulator {
+            background: rgba(0,0,0,0.8);
+            padding: 15px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .dock-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 12px;
+            background: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.6;
+        }
+        
+        .dock-icon.active {
+            opacity: 1;
+            background: white;
+        }
+        
+        .menu-bar-simulator {
+            background: rgba(0,0,0,0.1);
+            padding: 8px 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 14px;
+        }
+        
+        .specifications {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 40px;
+        }
+        
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .spec-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #007AFF;
+        }
+        
+        .color-palette {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .color-swatch {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+            padding-bottom: 8px;
+        }
+        
+        .download-section {
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            background: #e3f2fd;
+            border-radius: 12px;
+        }
+        
+        .btn {
+            background: #007AFF;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 10px;
+        }
+        
+        .btn:hover {
+            background: #0056cc;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🦙 QuillQuip Llama Icon</h1>
+        <p class="subtitle">AI-Powered Writing Assistant with Personality</p>
+        
+        <!-- Hero Icon Display -->
+        <div class="hero-icon">
+            <div style="width: 256px; height: 256px; margin: 0 auto;">
+                <object data="icon_template.svg" type="image/svg+xml" width="256" height="256">
+                    <!-- Fallback ASCII art -->
+                    <pre style="font-size: 8px; line-height: 1; color: #666;">
+        ╭─────────╮
+       ╱    /\    ╲
+      ╱   ◉    ◉   ╲
+     ╱      ω       ╲
+    ╱   ╲         ╱   ╲
+   ╱     ╲_______╱     ╲
+  ╱                    ╲
+ ╱       🖊️ Quill       ╲
+╱________________________╲
+                    </pre>
+                </object>
+            </div>
+            <h2>Master Template (1024×1024)</h2>
+            <p>Full detail version with quill pen integration</p>
+        </div>
+        
+        <!-- Icon Size Grid -->
+        <div class="icon-grid">
+            <div class="icon-size">
+                <h3>16×16</h3>
+                <div class="icon-display">
+                    <div style="width: 16px; height: 16px; background: #f5e6d3; border: 1px solid #ddd; border-radius: 3px; position: relative;">
+                        <div style="position: absolute; top: 2px; left: 2px; width: 4px; height: 4px; background: #333; border-radius: 50%;"></div>
+                        <div style="position: absolute; top: 2px; right: 2px; width: 4px; height: 4px; background: #333; border-radius: 50%;"></div>
+                        <div style="position: absolute; bottom: 2px; right: 2px; width: 6px; height: 2px; background: #8b4513;"></div>
+                    </div>
+                </div>
+                <div class="size-info">Menu bar, smallest size</div>
+            </div>
+            
+            <div class="icon-size">
+                <h3>32×32</h3>
+                <div class="icon-display">
+                    <div style="width: 32px; height: 32px; background: #f5e6d3; border: 1px solid #ddd; border-radius: 6px; position: relative;">
+                        <div style="position: absolute; top: 6px; left: 6px; width: 6px; height: 6px; background: #333; border-radius: 50%;"></div>
+                        <div style="position: absolute; top: 6px; right: 6px; width: 6px; height: 6px; background: #333; border-radius: 50%;"></div>
+                        <div style="position: absolute; top: 18px; left: 12px; width: 8px; height: 4px; background: #f0d5c0; border-radius: 2px;"></div>
+                        <div style="position: absolute; bottom: 4px; right: 4px; width: 12px; height: 4px; background: #8b4513;"></div>
+                    </div>
+                </div>
+                <div class="size-info">Finder, small icons</div>
+            </div>
+            
+            <div class="icon-size">
+                <h3>64×64</h3>
+                <div class="icon-display">
+                    <div style="width: 64px; height: 64px; background: linear-gradient(135deg, #f5e6d3, #e6d7c7); border: 1px solid #ddd; border-radius: 12px; position: relative;">
+                        <div style="position: absolute; top: 12px; left: 12px; width: 12px; height: 12px; background: #333; border-radius: 50%;"></div>
+                        <div style="position: absolute; top: 12px; right: 12px; width: 12px; height: 12px; background: #333; border-radius: 50%;"></div>
+                        <div style="position: absolute; top: 32px; left: 24px; width: 16px; height: 8px; background: #f0d5c0; border-radius: 4px;"></div>
+                        <div style="position: absolute; bottom: 8px; right: 8px; width: 20px; height: 8px; background: #2c5aa0; border-radius: 2px;"></div>
+                    </div>
+                </div>
+                <div class="size-info">Dock icons, medium size</div>
+            </div>
+            
+            <div class="icon-size">
+                <h3>128×128</h3>
+                <div class="icon-display">
+                    <div style="width: 128px; height: 128px; background: linear-gradient(135deg, #f5e6d3, #e6d7c7); border: 2px solid #ddd; border-radius: 24px; position: relative; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <div style="position: absolute; top: 24px; left: 24px; width: 20px; height: 20px; background: white; border: 2px solid #333; border-radius: 50%;"></div>
+                        <div style="position: absolute; top: 24px; right: 24px; width: 20px; height: 20px; background: white; border: 2px solid #333; border-radius: 50%;"></div>
+                        <div style="position: absolute; top: 28px; left: 30px; width: 8px; height: 8px; background: #333; border-radius: 50%;"></div>
+                        <div style="position: absolute; top: 28px; right: 30px; width: 8px; height: 8px; background: #333; border-radius: 50%;"></div>
+                        <div style="position: absolute; top: 64px; left: 48px; width: 32px; height: 16px; background: #f0d5c0; border-radius: 8px;"></div>
+                        <div style="position: absolute; bottom: 16px; right: 16px; width: 40px; height: 12px; background: #2c5aa0; border-radius: 4px;"></div>
+                    </div>
+                </div>
+                <div class="size-info">App icons, detailed version</div>
+            </div>
+        </div>
+        
+        <!-- Context Examples -->
+        <div class="context-examples">
+            <div class="context-example">
+                <h3>🖥️ Dock Integration</h3>
+                <div class="dock-simulator">
+                    <div class="dock-icon">📁</div>
+                    <div class="dock-icon">🌐</div>
+                    <div class="dock-icon active">🦙</div>
+                    <div class="dock-icon">📝</div>
+                    <div class="dock-icon">⚙️</div>
+                </div>
+                <p>64×64 with rounded corners</p>
+            </div>
+            
+            <div class="context-example">
+                <h3>📱 Menu Bar</h3>
+                <div class="menu-bar-simulator">
+                    <span>🦙</span>
+                    <span>QuillQuip Ready</span>
+                    <span style="margin-left: auto;">🔵</span>
+                </div>
+                <p>16×16 template version</p>
+            </div>
+        </div>
+        
+        <!-- Specifications -->
+        <div class="specifications">
+            <h2>🎨 Design Specifications</h2>
+            
+            <h3>Color Palette</h3>
+            <div class="color-palette">
+                <div class="color-swatch" style="background: #f5e6d3;">#f5e6d3</div>
+                <div class="color-swatch" style="background: #007AFF;">#007AFF</div>
+                <div class="color-swatch" style="background: #8b4513;">#8B4513</div>
+                <div class="color-swatch" style="background: #2c5aa0;">#2C5AA0</div>
+                <div class="color-swatch" style="background: #f0d5c0;">#F0D5C0</div>
+            </div>
+            
+            <div class="spec-grid">
+                <div class="spec-item">
+                    <h4>📐 Proportions</h4>
+                    <p>Golden ratio for llama face<br>
+                    Quill at 30° angle<br>
+                    Eyes at 1/3 height</p>
+                </div>
+                
+                <div class="spec-item">
+                    <h4>🎭 Style</h4>
+                    <p>Friendly, approachable<br>
+                    Professional quality<br>
+                    Slightly whimsical</p>
+                </div>
+                
+                <div class="spec-item">
+                    <h4>🔧 Technical</h4>
+                    <p>PNG format<br>
+                    32-bit color depth<br>
+                    sRGB color space</p>
+                </div>
+                
+                <div class="spec-item">
+                    <h4>📏 Scaling</h4>
+                    <p>Vector-based design<br>
+                    Custom optimization<br>
+                    Size-specific details</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Download Section -->
+        <div class="download-section">
+            <h2>🛠️ Next Steps</h2>
+            <p>Ready to create the actual icon files? Use these resources:</p>
+            <button class="btn" onclick="downloadSVG()">📄 Download SVG Template</button>
+            <button class="btn" onclick="showGenerationScript()">⚡ View Generation Script</button>
+            <button class="btn" onclick="showGuidelines()">📋 Design Guidelines</button>
+        </div>
+    </div>
+    
+    <script>
+        function downloadSVG() {
+            // Create download link for SVG
+            const link = document.createElement('a');
+            link.href = 'icon_template.svg';
+            link.download = 'quillquip_llama_icon_template.svg';
+            link.click();
+        }
+        
+        function showGenerationScript() {
+            alert(`Icon Generation Script:
+
+1. Install inkscape or ImageMagick
+2. Use the conversion script:
+
+#!/bin/bash
+# Convert SVG to PNG at all required sizes
+inkscape icon_template.svg --export-png=1024.png --width=1024 --height=1024
+inkscape icon_template.svg --export-png=512.png --width=512 --height=512
+inkscape icon_template.svg --export-png=256.png --width=256 --height=256
+inkscape icon_template.svg --export-png=128.png --width=128 --height=128
+inkscape icon_template.svg --export-png=64.png --width=64 --height=64
+inkscape icon_template.svg --export-png=32.png --width=32 --height=32
+inkscape icon_template.svg --export-png=16.png --width=16 --height=16
+
+3. Copy files to Xcode asset catalog`);
+        }
+        
+        function showGuidelines() {
+            alert(`Key Design Guidelines:
+
+✅ DO:
+• Keep llama friendly and approachable
+• Ensure quill pen is clearly visible
+• Test at all sizes for clarity
+• Use consistent colors across sizes
+• Follow Apple's icon guidelines
+
+❌ DON'T:
+• Make details too complex for small sizes
+• Use too many colors
+• Make llama look aggressive
+• Forget the writing theme
+• Ignore macOS design patterns`);
+        }
+        
+        // Animate the hero icon on load
+        window.onload = function() {
+            const heroIcon = document.querySelector('.hero-icon object');
+            if (heroIcon) {
+                heroIcon.style.transform = 'scale(0.8)';
+                heroIcon.style.opacity = '0';
+                setTimeout(() => {
+                    heroIcon.style.transition = 'all 0.6s ease';
+                    heroIcon.style.transform = 'scale(1)';
+                    heroIcon.style.opacity = '1';
+                }, 100);
+            }
+        };
+    </script>
+</body>
+</html>
