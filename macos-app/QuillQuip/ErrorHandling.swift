@@ -403,13 +403,13 @@ class UserGuidance {
     
     func showTroubleshooting() {
         // Show troubleshooting guide
-        let url = URL(string: "https://github.com/yourusername/quillquip/wiki/Troubleshooting")!
+        let url = URL(string: "https://github.com/real-noddy/quillquip/blob/main/docs/TROUBLESHOOTING.md")!
         NSWorkspace.shared.open(url)
     }
     
     func reportIssue() {
         // Open issue reporting
-        let url = URL(string: "https://github.com/yourusername/quillquip/issues/new")!
+        let url = URL(string: "https://github.com/real-noddy/quillquip/issues/new")!
         NSWorkspace.shared.open(url)
     }
     

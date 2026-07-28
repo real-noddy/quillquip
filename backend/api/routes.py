@@ -1,6 +1,5 @@
 """
-API Routes for QuillQuip
-Enhanced Phase 3 endpoints with text analysis, batch processing, previews, and monitoring
+API routes for QuillQuip text processing, analysis helpers, and status endpoints.
 """
 
 from fastapi import APIRouter, HTTPException, Request, status, BackgroundTasks

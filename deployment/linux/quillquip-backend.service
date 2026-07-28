@@ -1,7 +1,7 @@
 # QuillQuip Backend SystemD Service Configuration
 [Unit]
 Description=QuillQuip Backend API Server
-Documentation=https://github.com/quillquip/quillquip
+Documentation=https://github.com/real-noddy/quillquip
 After=network.target
 Wants=network-online.target
 
@@ -19,13 +19,17 @@ ExecStop=/bin/kill -TERM $MAINPID
 
 # Environment
 Environment=PYTHONPATH=/opt/quillquip
+Environment=MODEL_NAME=Qwen/Qwen2.5-3B-Instruct
+Environment=AUTO_SELECT_MODEL_BY_RAM=true
+Environment=USE_4BIT_QUANTIZATION=false
 Environment=MODEL_CACHE_DIR=/opt/quillquip/models
 Environment=LOG_FILE=/var/log/quillquip/backend.log
 Environment=HOST=127.0.0.1
 Environment=PORT=8000
 Environment=DEBUG=false
 Environment=ENABLE_PERFORMANCE_MONITORING=true
-Environment=MEMORY_OPTIMIZATION_THRESHOLD=6000
+Environment=API_TIMEOUT=90
+Environment=MAX_TEXT_LENGTH=5000
 
 # Security Settings
 NoNewPrivileges=true

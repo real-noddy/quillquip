@@ -25,7 +25,7 @@ RUN python -c "
 from transformers import AutoTokenizer, AutoModelForCausalLM
 import torch
 
-model_name = 'microsoft/DialoGPT-large'  # Using a smaller model for demo
+model_name = 'Qwen/Qwen2.5-3B-Instruct'
 print('Downloading model and tokenizer...')
 
 # Download tokenizer
@@ -96,10 +96,12 @@ HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
     CMD curl -f http://localhost:8000/health || exit 1
 
 # Set default environment variables
+ENV MODEL_NAME=Qwen/Qwen2.5-3B-Instruct
 ENV MODEL_CACHE_DIR=/app/models
 ENV LOG_LEVEL=INFO
 ENV HOST=0.0.0.0
 ENV PORT=8000
+ENV USE_4BIT_QUANTIZATION=False
 
 # Start command
 CMD ["python", "-m", "backend.main"]

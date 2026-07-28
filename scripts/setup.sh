@@ -71,25 +71,24 @@ echo "✅ Python dependencies installed"
 # Create .env file if it doesn't exist
 if [ ! -f ".env" ]; then
     echo "⚙️  Creating QuillQuip .env file..."
-    cat > .env << EOL
-# QuillQuip Configuration
+    if [ -f ".env.example" ]; then
+        cp .env.example .env
+    else
+        cat > .env << EOL
 HOST=127.0.0.1
 PORT=8000
 DEBUG=True
-
-# Model Configuration (placeholder - replace with actual GPT-OSS 20B)
-MODEL_NAME=microsoft/DialoGPT-medium
-MAX_LENGTH=512
+MODEL_NAME=Qwen/Qwen2.5-3B-Instruct
+AUTO_SELECT_MODEL_BY_RAM=True
+MIN_RAM_GB_FOR_3B=16.0
+MAX_LENGTH=1024
 TEMPERATURE=0.7
-
-# API Settings
-API_TIMEOUT=30
-MAX_TEXT_LENGTH=2000
-
-# Performance Settings
-USE_4BIT_QUANTIZATION=True
-COMPUTE_DTYPE=float16
+API_TIMEOUT=90
+MAX_TEXT_LENGTH=5000
+USE_4BIT_QUANTIZATION=False
+ENABLE_MODEL_WARMUP=True
 EOL
+    fi
     echo "✅ .env file created"
 else
     echo "⚠️  .env file already exists, skipping creation"
@@ -215,8 +214,8 @@ echo "   http://127.0.0.1:8000/docs"
 echo ""
 echo "📚 For detailed instructions, check docs/ directory"
 echo ""
-echo "⚠️  Note: The current setup uses a placeholder model (DialoGPT-medium)."
-echo "   Replace MODEL_NAME in .env with the actual GPT-OSS 20B model when available."
+echo "ℹ️  Default model: Qwen2.5-3B-Instruct (auto-falls back to 1.5B under 16GB RAM)."
+echo "   Override MODEL_NAME in .env if you want a different Hugging Face instruct model."
 echo ""
 echo "🔧 To activate the virtual environment manually:"
 echo "   source venv/bin/activate"

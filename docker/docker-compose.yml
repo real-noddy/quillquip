@@ -14,18 +14,19 @@ services:
     
     environment:
       # Model Configuration
-      - MODEL_NAME=microsoft/DialoGPT-large
+      - MODEL_NAME=Qwen/Qwen2.5-3B-Instruct
+      - AUTO_SELECT_MODEL_BY_RAM=True
       - MODEL_CACHE_DIR=/app/models
-      - ENABLE_QUANTIZATION=true
+      - USE_4BIT_QUANTIZATION=False
       
       # Performance Settings
       - MAX_CONCURRENT_REQUESTS=5
-      - REQUEST_TIMEOUT=30
+      - API_TIMEOUT=90
       - MAX_TEXT_LENGTH=5000
       - ENABLE_RESPONSE_CACHE=true
       - MAX_CACHE_SIZE=1000
       
-      # Security Settings
+      # Security Settings — prefer publishing only localhost from the host
       - HOST=0.0.0.0
       - PORT=8000
       - DEBUG=false

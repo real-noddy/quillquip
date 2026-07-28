@@ -181,6 +181,9 @@ deploy_application() {
     
     # Create environment-specific configuration
     cat > "$INSTALL_DIR/config/production.env" << EOF
+MODEL_NAME=Qwen/Qwen2.5-3B-Instruct
+AUTO_SELECT_MODEL_BY_RAM=True
+USE_4BIT_QUANTIZATION=False
 MODEL_CACHE_DIR=$MODEL_DIR
 LOG_FILE=$LOG_DIR/backend.log
 HOST=127.0.0.1
@@ -188,7 +191,8 @@ PORT=8000
 DEBUG=false
 DEPLOYMENT_TYPE=$DEPLOYMENT_TYPE
 ENABLE_PERFORMANCE_MONITORING=true
-MEMORY_OPTIMIZATION_THRESHOLD=6000
+API_TIMEOUT=90
+MAX_TEXT_LENGTH=5000
 EOF
     
     # Set appropriate permissions
@@ -212,7 +216,7 @@ import os
 from transformers import AutoTokenizer, AutoModelForCausalLM
 import torch
 
-model_name = "microsoft/DialoGPT-large"  # Using a reasonable model for demo
+model_name = "Qwen/Qwen2.5-3B-Instruct"
 cache_dir = "$MODEL_DIR"
 
 print("Downloading tokenizer...")

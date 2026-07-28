@@ -182,7 +182,7 @@ import os
 from transformers import AutoTokenizer, AutoModelForCausalLM
 import torch
 
-model_name = "microsoft/DialoGPT-large"
+model_name = "Qwen/Qwen2.5-3B-Instruct"
 cache_dir = "$model_dir"
 
 print("Downloading tokenizer...")
@@ -245,7 +245,7 @@ chmod 755 "/Users/Shared/QuillQuip"
 chmod 775 "/Users/Shared/QuillQuip/logs"
 
 # Copy models to shared location if they don't exist
-if [ -d "$2/models" ] && [ ! -d "/Users/Shared/QuillQuip/models/models--microsoft--DialoGPT-large" ]; then
+if [ -d "$2/models" ] && [ ! -d "/Users/Shared/QuillQuip/models/models--Qwen--Qwen2.5-3B-Instruct" ]; then
     cp -r "$2/models"/* "/Users/Shared/QuillQuip/models/"
     chown -R _quillquip:_quillquip "/Users/Shared/QuillQuip/models"
 fi

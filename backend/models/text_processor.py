@@ -1,6 +1,8 @@
 """
-QuillQuip Text Processing Model Handler
-Advanced GPT-OSS 20B model with optimizations, caching, and enhanced features for Phase 3
+QuillQuip text processing model handler.
+
+Loads a local Hugging Face instruct model (default: Qwen2.5) and runs
+refine / rephrase / shorten / extend inference for the macOS app.
 """
 
 import torch
@@ -146,7 +148,7 @@ class CircuitBreaker:
                 raise e
 
 class TextProcessor:
-    """Advanced text processing with GPT-OSS 20B and enhanced features"""
+    """Local instruct-model text processor for QuillQuip operations."""
     
     def __init__(self):
         self.model = None

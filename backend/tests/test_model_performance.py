@@ -1,6 +1,7 @@
 """
 QuillQuip Model Performance Testing Suite
-Comprehensive tests for GPT-OSS 20B model performance, memory usage, and scalability
+
+Tests for local instruct-model performance, memory usage, and scalability.
 """
 
 import pytest

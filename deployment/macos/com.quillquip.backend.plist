@@ -25,6 +25,12 @@
         <string>/Applications/QuillQuip.app/Contents/Resources</string>
         <key>MODEL_CACHE_DIR</key>
         <string>/Users/Shared/QuillQuip/models</string>
+        <key>MODEL_NAME</key>
+        <string>Qwen/Qwen2.5-3B-Instruct</string>
+        <key>AUTO_SELECT_MODEL_BY_RAM</key>
+        <string>true</string>
+        <key>USE_4BIT_QUANTIZATION</key>
+        <string>false</string>
         <key>LOG_FILE</key>
         <string>/Users/Shared/QuillQuip/logs/backend.log</string>
         <key>HOST</key>

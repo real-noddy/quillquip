@@ -1,8 +1,10 @@
-# QuillQuip Icon Design - Llama Theme
+# QuillQuip Icon Design Notes
+
+Design notes for the llama + quill app icon theme. This is creative direction, not a claim about model branding.
 
 ## Design Concept
 
-**QuillQuip Llama Icon** - A friendly, intelligent llama that embodies AI-powered writing assistance with a touch of personality and approachability.
+**QuillQuip Llama Icon** — a friendly llama with a writing cue, meant to feel approachable for a local writing assistant.
 
 ## Visual Concept
 

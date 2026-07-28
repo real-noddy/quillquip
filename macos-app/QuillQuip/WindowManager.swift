@@ -517,8 +517,8 @@ struct CreditsView: View {
                 }
                 
                 CreditSection(title: "AI Model") {
-                    Text("GPT-OSS 20B Language Model")
-                    Text("HuggingFace Transformers")
+                    Text("Qwen2.5 Instruct (local)")
+                    Text("Hugging Face Transformers")
                 }
                 
                 CreditSection(title: "Frameworks") {

@@ -35,18 +35,24 @@ fi
 # Check .env file
 if [ ! -f ".env" ]; then
     echo "⚠️  .env file not found. Creating default configuration..."
-    cat > .env << EOL
+    if [ -f ".env.example" ]; then
+        cp .env.example .env
+    else
+        cat > .env << EOL
 HOST=127.0.0.1
 PORT=8000
 DEBUG=True
-MODEL_NAME=microsoft/DialoGPT-medium
-MAX_LENGTH=512
+MODEL_NAME=Qwen/Qwen2.5-3B-Instruct
+AUTO_SELECT_MODEL_BY_RAM=True
+MIN_RAM_GB_FOR_3B=16.0
+MAX_LENGTH=1024
 TEMPERATURE=0.7
-API_TIMEOUT=30
-MAX_TEXT_LENGTH=2000
-USE_4BIT_QUANTIZATION=True
-COMPUTE_DTYPE=float16
+API_TIMEOUT=90
+MAX_TEXT_LENGTH=5000
+USE_4BIT_QUANTIZATION=False
+ENABLE_MODEL_WARMUP=True
 EOL
+    fi
 fi
 
 # Display system information

@@ -14,7 +14,7 @@ def test_text(text, operation):
             "http://127.0.0.1:8000/api/v1/process-text",
             json={"text": text, "operation": operation},
             headers={"Content-Type": "application/json"},
-            timeout=30
+            timeout=90
         )
         
         if response.status_code == 200:

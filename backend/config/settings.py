@@ -1,6 +1,8 @@
 """
-QuillQuip Application Configuration
-Enhanced settings for Phase 3 with GPT-OSS 20B optimization
+QuillQuip application configuration.
+
+Defaults target local Qwen2.5 Instruct inference on macOS (MPS/CPU),
+with optional CUDA 4-bit quantization on NVIDIA machines.
 """
 
 from pydantic_settings import BaseSettings
